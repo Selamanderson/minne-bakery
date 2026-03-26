@@ -1,17 +1,22 @@
 import { useState, useEffect } from "react";
-import birthdayCakeImg from "./images/birthday-cake.jpg";
+import birthdayCake1 from "./images/birthday-cake-1.jpg";
+import birthdayCake2 from "./images/birthday-cake-2.jpg";
+import birthdayCake3 from "./images/birthday-cake-3.jpg";
+import birthdayCake4 from "./images/birthday-cake-4.jpg";
+import birthdayCake5 from "./images/birthday-cake-5.jpg";
+import holidayCakeImg from "./images/holiday-cake.jpg";
+import bridalshowerCake1 from "./images/bridalshower-cake-1.jpg";
+import bridalshowerCake2 from "./images/bridalshower-cake-2.jpg";
 import weddingCakeImg from "./images/wedding-cake.jpg";
 import babyshowerCakeImg from "./images/babyshower-cake.jpg";
 import graduationCakeImg from "./images/graduation-cake.jpg";
-import baptismCakeImg from "./images/baptism-cake.jpg";
+import baptismCake1 from "./images/baptism-cake-1.jpg";
+import baptismCake2 from "./images/baptism-cake-2.jpg";
 import anniversaryCakeImg from "./images/anniversary-cake.jpg";
-import bridalshowerCakeImg from "./images/bridalshower-cake.jpg";
-import holidayCakeImg from "./images/holiday-cake.jpg";
 import cupcakesImg from "./images/cupcakes.jpg";
-import tartImg from "./images/tart.jpg";
+import cannoliImg from "./images/cannoli.jpg";
 import cookiesImg from "./images/cookies.jpg";
 import veganImg from "./images/vegan.jpg";
-import cannoliImg from "./images/cannoli.jpg";
 
 const NAV_LINKS = ["Home", "Menu", "About", "Gallery", "Contact"];
 
@@ -19,153 +24,171 @@ const MENU_ITEMS = [
   // 🎂 Cakes
   {
     id: 1,
+    category: "Cakes",
     name: "Birthday Cake",
     desc: "Custom designed, personalized just for your special day",
     price: "Custom",
     tag: "Bestseller",
-    img: birthdayCakeImg,
-    category: "Cakes",
+    imgs: [
+      birthdayCake1,
+      birthdayCake2,
+      birthdayCake3,
+      birthdayCake4,
+      birthdayCake5,
+    ],
   },
   {
     id: 2,
+    category: "Cakes",
     name: "Wedding Cake",
     desc: "Elegant tiered masterpieces for your perfect day",
     price: "Custom",
     tag: "Premium",
-    img: weddingCakeImg,
-    category: "Cakes",
+    imgs: [weddingCakeImg],
   },
   {
     id: 3,
+    category: "Cakes",
     name: "Baby Shower Cake",
     desc: "Sweet and adorable designs to celebrate your new arrival",
     price: "Custom",
     tag: "",
-    img: babyshowerCakeImg,
-    category: "Cakes",
+    imgs: [babyshowerCakeImg],
   },
   {
     id: 4,
+    category: "Cakes",
     name: "Graduation Cake",
     desc: "Celebrate every milestone with a custom creation",
     price: "Custom",
     tag: "",
-    img: graduationCakeImg,
-    category: "Cakes",
+    imgs: [graduationCakeImg],
   },
   {
     id: 5,
+    category: "Cakes",
     name: "Baptism Cake",
     desc: "Delicate and meaningful designs for this special blessing",
     price: "Custom",
     tag: "",
-    img: baptismCakeImg,
-    category: "Cakes",
+    imgs: [baptismCake1, baptismCake2],
   },
   {
     id: 6,
-    name: "Anniversary Cake",
-    desc: "Romantic and elegant cakes to celebrate your love",
-    price: "Custom",
-    tag: "",
-    img: anniversaryCakeImg,
     category: "Cakes",
-  },
-  {
-    id: 7,
     name: "Bridal Shower Cake",
     desc: "Beautiful designs to kick off the celebration",
     price: "Custom",
     tag: "",
-    img: bridalshowerCakeImg,
-    category: "Cakes",
+    imgs: [bridalshowerCake1, bridalshowerCake2],
   },
   {
-    id: 8,
+    id: 7,
+    category: "Cakes",
     name: "Holiday Cake",
     desc: "Festive and fun seasonal designs for every holiday",
     price: "Custom",
     tag: "Seasonal",
-    img: holidayCakeImg,
-    category: "Cakes",
+    imgs: [holidayCakeImg],
   },
   // 🧁 Cupcakes
   {
-    id: 9,
-    name: "Pull-Apart Cupcakes",
-    desc: "Arranged together to form one stunning centerpiece design",
+    id: 8,
+    category: "Cakes",
+    name: "Anniversary Cake",
+    desc: "Romantic and elegant cakes to celebrate your love",
     price: "Custom",
-    tag: "Fan Favorite",
-    img: cupcakesImg,
-    category: "Cupcakes",
+    tag: "",
+    imgs: [anniversaryCakeImg],
   },
   {
-    id: 10,
+    id: 9,
+    category: "Cupcakes",
     name: "Individual Cupcakes",
     desc: "Beautifully decorated, perfect for any occasion",
     price: "From $4",
     tag: "",
-    img: cupcakesImg,
-    category: "Cupcakes",
+    imgs: [cupcakesImg],
   },
   // 🥐 Pastries
   {
-    id: 11,
-    name: "Fruit Tart",
-    desc: "Buttery crust, silky custard cream, fresh seasonal fruit",
-    price: "From $8",
-    tag: "",
-    img: tartImg,
+    id: 10,
     category: "Pastries",
-  },
-  // {
-  //   id: 12,
-  //   name: "Cream Puffs",
-  //   desc: "Light choux pastry filled with fresh whipped cream",
-  //   price: "From $5",
-  //   tag: "",
-  //   img: creamPuffImg,
-  //   category: "Pastries",
-  // },
-  {
-    id: 13,
-    name: "Cannolis",
-    desc: "Crispy shells filled with sweet ricotta cream",
+    name: "Fruit Tart & Pastries",
+    desc: "Cannolis, cream puffs, fruit tarts — all made fresh daily",
     price: "From $5",
     tag: "",
-    img: cannoliImg,
-    category: "Pastries",
+    imgs: [cannoliImg],
   },
   // 🍪 Cookies
   {
-    id: 14,
-    name: "Shortbread Cookies",
-    desc: "Melt-in-your-mouth butter cookies, decorated to order",
-    price: "From $3",
-    tag: "",
-    img: cookiesImg,
+    id: 11,
     category: "Cookies",
-  },
-  {
-    id: 15,
-    name: "Sugar Cookies",
-    desc: "Soft, thick & fully decorated with royal icing",
+    name: "Decorated Cookies",
+    desc: "Shortbread & sugar cookies with beautiful custom designs",
     price: "From $3",
     tag: "Custom",
-    img: cookiesImg,
-    category: "Cookies",
+    imgs: [cookiesImg],
   },
   // 🌱 Vegan
   {
-    id: 16,
+    id: 12,
+    category: "Vegan",
     name: "Vegan Cake",
     desc: "100% plant-based, just as delicious — no compromise",
     price: "Custom",
     tag: "Vegan 🌱",
-    img: veganImg,
-    category: "Vegan",
+    imgs: [veganImg],
   },
 ];
+// {
+//   id: 12,
+//   name: "Cream Puffs",
+//   desc: "Light choux pastry filled with fresh whipped cream",
+//   price: "From $5",
+//   tag: "",
+//   img: creamPuffImg,
+//   category: "Pastries",
+// },
+//   {
+//     id: 13,
+//     name: "Cannolis",
+//     desc: "Crispy shells filled with sweet ricotta cream",
+//     price: "From $5",
+//     tag: "",
+//     img: cannoliImg,
+//     category: "Pastries",
+//   },
+//   // 🍪 Cookies
+//   {
+//     id: 14,
+//     name: "Shortbread Cookies",
+//     desc: "Melt-in-your-mouth butter cookies, decorated to order",
+//     price: "From $3",
+//     tag: "",
+//     img: cookiesImg,
+//     category: "Cookies",
+//   },
+//   {
+//     id: 15,
+//     name: "Sugar Cookies",
+//     desc: "Soft, thick & fully decorated with royal icing",
+//     price: "From $3",
+//     tag: "Custom",
+//     img: cookiesImg,
+//     category: "Cookies",
+//   },
+//   // 🌱 Vegan
+//   {
+//     id: 16,
+//     name: "Vegan Cake",
+//     desc: "100% plant-based, just as delicious — no compromise",
+//     price: "Custom",
+//     tag: "Vegan 🌱",
+//     img: veganImg,
+//     category: "Vegan",
+//   },
+// ];
 
 const GALLERY_ITEMS = [
   { label: "Golden Croissants", color: "#F4C275", accent: "#7B3FA0" },
@@ -209,6 +232,8 @@ function StarRating({ count }) {
 export default function BakeryLanding() {
   const [activeSection, setActiveSection] = useState("Home");
   const [activeCategory, setActiveCategory] = useState("All");
+  const [expandedItem, setExpandedItem] = useState(null);
+
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -746,6 +771,9 @@ export default function BakeryLanding() {
           <div
             key={item.id}
             data-id={`menu-${item.id}`}
+            onClick={() =>
+              setExpandedItem(expandedItem === item.id ? null : item.id)
+            }
             style={{
               display: "flex",
               alignItems: "center",
@@ -767,7 +795,7 @@ export default function BakeryLanding() {
             }}
           >
             <img
-              src={item.img}
+              src={item.imgs[0]}
               alt={item.name}
               style={{
                 width: "110px",
@@ -823,18 +851,132 @@ export default function BakeryLanding() {
                 {item.desc}
               </p>
             </div>
+
             <div
               style={{
-                minWidth: "80px",
-                textAlign: "right",
-                fontWeight: 700,
-                color: "#7B3FA0",
-                fontSize: "1.05rem",
-                fontFamily: "sans-serif",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginTop: "1rem",
+                marginBottom: "0.75rem",
               }}
             >
-              {item.price}
+              <span
+                style={{
+                  fontSize: "1.3rem",
+                  fontWeight: 900,
+                  color: "#4A2060",
+                }}
+              >
+                {item.price}
+              </span>
+              {item.imgs && item.imgs.length > 1 && (
+                <button
+                  onClick={() =>
+                    setExpandedItem(expandedItem === item.id ? null : item.id)
+                  }
+                  style={{
+                    background: "transparent",
+                    border: "1.5px solid #7B3FA0",
+                    color: "#7B3FA0",
+                    padding: "7px 18px",
+                    borderRadius: "3px",
+                    fontSize: "0.75rem",
+                    fontFamily: "sans-serif",
+                    fontWeight: 600,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    cursor: "pointer",
+                    transition: "all 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#7B3FA0";
+                    e.currentTarget.style.color = "#fff";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "transparent";
+                    e.currentTarget.style.color = "#7B3FA0";
+                  }}
+                >
+                  {expandedItem === item.id ? "▲ Hide" : "▼ See All"}
+                </button>
+              )}
             </div>
+            {expandedItem === item.id && (
+              <div
+                style={{
+                  marginTop: "1rem",
+                  borderTop: "1px solid #C9A8E0",
+                  paddingTop: "1rem",
+                }}
+              >
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns:
+                      "repeat(auto-fill, minmax(120px, 1fr))",
+                    gap: "0.75rem",
+                    marginBottom: "1rem",
+                  }}
+                >
+                  {item.imgs.map((photo, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        height: "120px",
+                        borderRadius: "6px",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <img
+                        src={photo}
+                        alt={`${item.name} ${idx + 1}`}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          transition: "transform 0.3s ease",
+                        }}
+                        onMouseEnter={(e) =>
+                          (e.currentTarget.style.transform = "scale(1.08)")
+                        }
+                        onMouseLeave={(e) =>
+                          (e.currentTarget.style.transform = "scale(1)")
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href="#contact"
+                  onClick={() => setExpandedItem(null)}
+                  style={{
+                    display: "block",
+                    textAlign: "center",
+                    background: "#4A2060",
+                    color: "#fff",
+                    padding: "12px",
+                    borderRadius: "4px",
+                    textDecoration: "none",
+                    fontSize: "0.85rem",
+                    fontFamily: "sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    transition: "background 0.2s",
+                  }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.background = "#7B3FA0")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.background = "#4A2060")
+                  }
+                >
+                  Order This Cake →
+                </a>
+              </div>
+            )}
           </div>
         ))}
       </section>
